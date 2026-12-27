@@ -1,4 +1,4 @@
-# tiktok
+# tiktok-api
 
 TikTok's API v2 as one typed interface: each call is one value, printed as a request and read back.
 
@@ -8,10 +8,38 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Install
 
-- `.package(url: "https://github.com/rule-interfaces/tiktok", branch: "main")`
-- `.product(name: "Tik Tok", package: "tiktok")`
-- `.product(name: "Tik Tok HTTP Client", package: "tiktok")`
-- `.product(name: "Tik Tok Test Support", package: "tiktok")`
+- `.package(url: "https://github.com/rule-interfaces/tiktok-api", branch: "main")`
+- `.product(name: "Tik Tok", package: "tiktok-api")`
+- `.product(name: "Tik Tok HTTP Client", package: "tiktok-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Tik Tok Test Support", package: "tiktok-api")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
+
+`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -97,17 +125,17 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Tik Tok.OAuth.API`
 
-- `token(_:)`: `POST /`
+- `token(_:)`: `POST /v2/oauth/token/`
 
 ### `Tik Tok.Post.Publish`
 
-- `creator()`: `POST /`
-- `start(_:)`: `POST /`
-- `status(_:)`: `POST /`
+- `creator()`: `POST /v2/post/publish/creator_info/query/`
+- `start(_:)`: `POST /v2/post/publish/video/init/`
+- `status(_:)`: `POST /v2/post/publish/status/fetch/`
 
 ### `Tik Tok.Upload`
 
-- `send(_:range:type:to:)`: `PUT {address}`
+- `send(_:range:type:to:)`: `PUT {part}`
 
 ## Laws
 

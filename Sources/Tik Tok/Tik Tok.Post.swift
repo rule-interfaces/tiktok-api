@@ -1,3 +1,3 @@
 extension `Tik Tok` {
-    @frozen public enum Post {}
+    public enum Post {}
 }

@@ -5,7 +5,6 @@ public import Interface
 public import Tik_Tok
 
 extension `Tik Tok`.API {
-    @frozen
     public enum Laws {}
 }
 

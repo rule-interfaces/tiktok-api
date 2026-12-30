@@ -1,10 +1,12 @@
 # tiktok-api
 
+An unofficial interface for the TikTok API. Not affiliated with or endorsed by TikTok.
+
 TikTok's API v2 as one typed interface: each call is one value, printed as a request and read back.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -22,10 +24,6 @@ Module `Either` here has the same name as the one of pointfreeco/swift-prelude; 
 `.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
 
 Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
-
-Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
-
-`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
 
 Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
 
@@ -63,7 +61,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ### Tik_Tok
 
-- `Tik Tok` (enum)
 - `Tik Tok.API` (struct)
 - `Tik Tok.API.Interface` (protocol)
 - `Tik Tok.App` (struct)
@@ -115,7 +112,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `Tik Tok.Upload.Receipt.Reply.Failure` (typealias)
 - `Tik Tok.Upload.Receipt.Reply.Input` (typealias)
 - `Tik Tok.Upload.Receipt.Reply.Output` (typealias)
-- `TikTok` (typealias)
 
 ### Tik_Tok_Test_Support
 

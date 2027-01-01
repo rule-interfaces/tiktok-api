@@ -9,6 +9,7 @@
     import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Tik_Tok
 
@@ -71,7 +72,7 @@
 
     #if HTTPClient
         extension `Tik Tok`.Upload.Test.Integration {
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `the upload over a client without a token reads 206, 201 and a refusal`() async throws {
                 // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
                 let statuses = Mutex<[IETF.RFC.`9110`.Status]>([.partialContent, .created, .forbidden])

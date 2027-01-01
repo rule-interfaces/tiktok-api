@@ -6,6 +6,7 @@ import IETF_RFC_3986
 import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Tik_Tok
 import Tik_Tok_Test_Support
@@ -103,7 +104,7 @@ extension `Tik Tok`.API.Test.Unit {
 extension `Tik Tok`.API.Test.Integration {
     static let api = TikTok.API.holding(.invented, app: TikTok.API.Test.Unit.app)
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let tiktok = TikTok.API(sending: TikTok.API.served(Self.api))
         let app = TikTok.API.Test.Unit.app
@@ -119,7 +120,7 @@ extension `Tik Tok`.API.Test.Integration {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a call sent through the answer equals the implementation called directly`() async {
         let oauth = Interface.Path<TikTok.API, TikTok.API>.root.appending(TikTok.API.Structure.oauth.self)
         let publish = Interface.Path<TikTok.API, TikTok.API>.root
@@ -134,7 +135,7 @@ extension `Tik Tok`.API.Test.Integration {
         #expect(await TikTok.API.Laws.answers(TikTok.Post.Publish.Status.self, .init("v_pub_9"), at: publish, as: Self.api))
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the token endpoint's OAuth error inside a 200 answer is a refusal`() async {
         let tiktok = TikTok.API(sending: { _ in
             HTTP.Router.Response(
@@ -151,7 +152,7 @@ extension `Tik Tok`.API.Test.Integration {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `an error code that is not ok inside a 200 answer is a refusal, and ok is the data`() async throws {
         let refusing = TikTok.API(sending: { _ in
             HTTP.Router.Response(
@@ -182,7 +183,7 @@ extension `Tik Tok`.API.Test.Integration {
 }
 
 extension `Tik Tok`.API.Test.Unit {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a call that does not arrive is unreachable and an answer that does not read is unreadable`() async {
         struct Down: Swift.Error {}
         let down = TikTok.API(sending: { _ in throw Down() })
@@ -194,7 +195,7 @@ extension `Tik Tok`.API.Test.Unit {
         await #expect(throws: TikTok.Failure.unreadable) { try await garbled.post.publish.creator() }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `an error status with no error in its body is a refusal with an empty code`() async {
         let tiktok = TikTok.API(sending: { _ in
             HTTP.Router.Response(status: .forbidden, headers: .init([]), content: nil)
@@ -206,7 +207,7 @@ extension `Tik Tok`.API.Test.Unit {
     }
 
     @Test(
-        .timeLimit(.minutes(1)),
+        .hang,
         arguments: [
             ("PROCESSING_UPLOAD", TikTok.Post.Status.State.uploading), ("PROCESSING_DOWNLOAD", .downloading),
             ("SEND_TO_USER_INBOX", .sent), ("FAILED", .failed),
@@ -224,7 +225,7 @@ extension `Tik Tok`.API.Test.Unit {
         #expect(try await tiktok.post.publish.status("v_pub_1").status == state)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a creator's follower privacy reads from TikTok's word`() async throws {
         let tiktok = TikTok.API(sending: { _ in
             HTTP.Router.Response(

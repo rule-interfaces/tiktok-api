@@ -6,6 +6,7 @@
     import HTTP_Router_Interface
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Tik_Tok
     import Tik_Tok_HTTP_Client
@@ -20,7 +21,7 @@
     }
 
     extension `Tik Tok`.OAuth.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the root built per account sends each call to TikTok's origin with the access token`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -38,7 +39,7 @@
             #expect(request.headers[.authorization].first?.text == "Bearer a1")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the token calls go over a client without a token`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])

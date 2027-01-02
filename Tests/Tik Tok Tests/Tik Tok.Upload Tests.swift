@@ -12,6 +12,7 @@
     import Standard_Library_Extensions_Test_Support
     import Testing
     import Tik_Tok
+    import Tik_Tok_Test_Support
 
     extension `Tik Tok`.Upload {
         @Suite
@@ -38,7 +39,7 @@
             #expect(request.headers[.contentType].first?.text == "video/mp4")
             #expect(request.headers[.authorization].isEmpty)
             #expect(text(request.content) == "abc")
-            #expect(try HTTP.Law.reads(call, with: TikTok.Upload.router))
+            #expect(try TikTok.Upload.Laws.reads(call))
         }
 
         @Test
